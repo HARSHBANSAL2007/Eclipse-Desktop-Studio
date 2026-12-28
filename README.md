@@ -14,8 +14,8 @@ Eclipse is a native Windows 11 desktop customization app. Build a desktop with l
 
 ## Install on Windows 11 x64
 
-1. Download the Windows x64 ZIP from Releases. Compare its SHA-256 with the matching entry in `SHA256SUMS.txt`. PowerShell can compute the hash with `Get-FileHash -Algorithm SHA256 .\Eclipse-0.10.5-windows-x64.zip`.
-2. Extract the entire ZIP. Open PowerShell in the extracted folder and run `.\Install.ps1` for a per-user install and Start menu shortcut. To run it portably, open `Eclipse.exe` directly and keep the supplied helper DLL beside it.
+1. Download the Windows x64 installer ZIP or portable ZIP from Releases. Compare its SHA-256 with the matching entry in `SHA256SUMS.txt`. PowerShell can compute the hash with `Get-FileHash -Algorithm SHA256 .\Eclipse-0.10.5-windows-x64.zip`.
+2. Extract the entire ZIP. For the installer ZIP, open PowerShell in the extracted folder and run `.\Install.ps1` for a per-user install and Start menu shortcut. For the portable ZIP, open `Eclipse.exe` directly and keep its helper DLL beside it.
 3. To uninstall the per-user version, exit Eclipse from its tray menu, then run `Uninstall.ps1` in the installed version folder printed by the installer. Your settings and imported files are kept.
 
 The first release is unsigned. Windows or an administrator’s execution policy can block it. Verify the download and follow your organization’s policy. The per-user installer needs no administrator access. Windows may require package identity and user consent for Island notification integration. Developers can build an MSIX separately with the packaging script.
@@ -40,6 +40,14 @@ pwsh -NoProfile -File packaging\New-PortableRelease.ps1
 ```
 
 The dependency restore verifies the pinned Microsoft C++/WinRT archive before extracting its headers. Build outputs stay local. The MSIX script is intended for developers with a signing setup or controlled testing. [Microsoft MSIX signing guidance](https://learn.microsoft.com/windows/msix/package/signing-package-overview)
+
+## Performance measurement
+
+On one Windows 11 x64 PC, the installed v0.10.5 candidate averaged **18.82 MiB working set** and **3.51 MiB private committed memory** over 18.41 seconds and 36 samples. Eclipse was idle in the tray with the dashboard closed and optional desktop modules off. There was no measurable process CPU time increase in that interval. These numbers describe the idle process under those conditions. Live wallpaper, widgets and other active modules use additional resources.
+
+## Contributing
+
+Use a branch from `main` and keep pull requests focused. Include steps to reproduce a bug, your Windows build, and any relevant display or feature settings. Attach synthetic or shareable fixtures and redact credentials, notification contents and personal paths. Build with `build.cmd` and run `tests\run.cmd` before opening a pull request. Confirm that any submitted code or assets can be distributed under this repository’s license and include required third-party notices.
 
 ## License
 

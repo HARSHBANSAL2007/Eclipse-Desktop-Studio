@@ -21,9 +21,18 @@ try {
     [ordered]@{version=$version; hashes=$checks} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $stage 'package.json') -Encoding utf8
     $zip = Join-Path $OutputDirectory "Eclipse-$version-windows-x64.zip"
     Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -CompressionLevel Optimal -Force
-    $sum = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-    "$sum  $(Split-Path $zip -Leaf)" | Set-Content -LiteralPath (Join-Path $OutputDirectory 'SHA256SUMS.txt') -Encoding ascii
-    Write-Output $zip
+    $installer = Join-Path $OutputDirectory "Eclipse-$version-windows-x64-installer.zip"
+    Move-Item -LiteralPath $zip -Destination $installer -Force
+    foreach ($name in 'Install.ps1','Uninstall.ps1','package.json') {
+        Remove-Item -LiteralPath (Join-Path $stage $name)
+    }
+    Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -CompressionLevel Optimal -Force
+    $sums = foreach ($archive in $installer,$zip) {
+        $sum = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+        "$sum  $(Split-Path $archive -Leaf)"
+    }
+    $sums | Set-Content -LiteralPath (Join-Path $OutputDirectory 'SHA256SUMS.txt') -Encoding ascii
+    Write-Output $installer,$zip
 } finally {
     foreach ($name in @($payload.Keys) + 'package.json') {
         $item = Join-Path $stage $name

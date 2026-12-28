@@ -3,7 +3,7 @@ param([string]$Root = (Join-Path ([IO.Path]::GetTempPath()) ('Eclipse-Installer-
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
-$archive = Get-ChildItem -LiteralPath (Join-Path $repo 'dist') -Filter 'Eclipse-*-windows-x64.zip' -File | Select-Object -First 1
+$archive = Get-ChildItem -LiteralPath (Join-Path $repo 'dist') -Filter 'Eclipse-*-windows-x64-installer.zip' -File | Select-Object -First 1
 if (!$archive) { throw 'Build the ZIP first.' }
 $package = Join-Path $Root 'package'
 $installedRoot = Join-Path $Root 'installed'
