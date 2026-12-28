@@ -1,0 +1,15 @@
+/build/
+/dist/
+/Eclipse.exe
+/EclipseTaskbarTapV*.dll
+*.obj
+*.pdb
+*.log
+*.user
+*.suo
+.env
+.env.*
+/settings.ini
+/lyrics-library.txt
+*.exp
+/EclipseTaskbarTapV*.lib

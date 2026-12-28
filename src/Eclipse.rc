@@ -1,0 +1,144 @@
+1 24 "../src/Eclipse.manifest"
+101 ICON "../src/eclipse.ico"
+
+102 DIALOGEX 0, 0, 250, 109
+STYLE 0x80C800C0
+CAPTION "Website shortcut"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "&Name", -1, 10, 12, 43, 11
+    EDITTEXT 401, 57, 9, 182, 15, 0x0080
+    LTEXT "&Address", -1, 10, 36, 43, 11
+    EDITTEXT 402, 57, 33, 182, 15, 0x0080
+    LTEXT "", 403, 10, 57, 230, 18
+    DEFPUSHBUTTON "Save", 1, 131, 84, 50, 15
+    PUSHBUTTON "Cancel", 2, 189, 84, 50, 15
+END
+
+103 DIALOGEX 0, 0, 285, 104
+STYLE 0x80C800C0
+CAPTION "Notification exclusions"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Enter app names or Windows app IDs separated by |.", -1, 10, 10, 265, 18
+    LTEXT "Example: Microsoft Teams | Phone Link", -1, 10, 31, 265, 12
+    EDITTEXT 401, 10, 48, 265, 17, 0x0080
+    DEFPUSHBUTTON "Save", 1, 163, 79, 52, 15
+    PUSHBUTTON "Cancel", 2, 223, 79, 52, 15
+END
+
+104 DIALOGEX 0, 0, 285, 129
+STYLE 0x80C800C0
+CAPTION "Link lyrics to a track"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "", 403, 10, 11, 265, 14, 0x4000
+    LTEXT "&Title", -1, 10, 37, 42, 12
+    EDITTEXT 401, 52, 34, 223, 16, 0x0080
+    LTEXT "&Artist", -1, 10, 62, 42, 12
+    EDITTEXT 402, 52, 59, 223, 16, 0x0080
+    LTEXT "Match the title and artist shown by your media player.", -1, 10, 84, 265, 12
+    DEFPUSHBUTTON "Save", 1, 163, 106, 52, 15
+    PUSHBUTTON "Cancel", 2, 223, 106, 52, 15
+END
+
+108 DIALOGEX 0, 0, 298, 130
+STYLE 0x80C800C0
+CAPTION "Lyrics music sources"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Use Windows app IDs or application names, separated by semicolons.", -1, 10, 10, 278, 20
+    LTEXT "Additional music sources", -1, 10, 36, 278, 12
+    EDITTEXT 401, 10, 50, 278, 16, 0x0080
+    LTEXT "Blocked music sources", -1, 10, 72, 278, 12
+    EDITTEXT 402, 10, 86, 278, 16, 0x0080
+    DEFPUSHBUTTON "Save", 1, 176, 109, 52, 15
+    PUSHBUTTON "Cancel", 2, 236, 109, 52, 15
+END
+
+105 DIALOGEX 0, 0, 505, 333
+STYLE 0x80C800C0
+CAPTION "Wallpaper library"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Search", -1, 8, 10, 37, 12
+    EDITTEXT 401, 45, 8, 265, 16, 0x0080
+    AUTOCHECKBOX "Favourites", 402, 419, 9, 78, 14
+    CONTROL "", 403, "SysListView32", 0x50810104, 8, 33, 489, 242
+    COMBOBOX 405, 320, 8, 89, 100, 0x00010003
+    LTEXT "", 406, 8, 283, 489, 16
+    PUSHBUTTON "Add favourite", 404, 8, 306, 91, 17
+    PUSHBUTTON "Remove from library", 407, 109, 306, 91, 17
+    DEFPUSHBUTTON "Apply wallpaper", 1, 336, 306, 92, 17
+    PUSHBUTTON "Close", 2, 438, 306, 59, 17
+END
+
+106 DIALOGEX 0, 0, 270, 99
+STYLE 0x80C800C0
+CAPTION "Eclipse Shell"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Name", 413, 9, 13, 75, 13
+    EDITTEXT 411, 86, 9, 175, 16, 0x0080
+    LTEXT "Category", 414, 9, 39, 75, 13
+    EDITTEXT 412, 86, 35, 175, 16, 0x0080
+    DEFPUSHBUTTON "Save", 1, 149, 72, 52, 15
+    PUSHBUTTON "Cancel", 2, 208, 72, 53, 15
+END
+
+107 DIALOGEX 0, 0, 248, 80
+STYLE 0x80C800C0
+CAPTION "Windows shell appearance"
+FONT 9, "Segoe UI"
+BEGIN
+    CONTROL "", 421, "msctls_trackbar32", 0x10001, 12, 16, 190, 19
+    RTEXT "", 422, 205, 21, 28, 13
+    DEFPUSHBUTTON "Apply", 1, 117, 51, 54, 16
+    PUSHBUTTON "Cancel", 2, 177, 51, 56, 16
+END
+
+109 DIALOGEX 0, 0, 275, 177
+STYLE 0x80C800C0
+CAPTION "Widget library"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "&Search", -1, 10, 12, 40, 14
+    EDITTEXT 401, 50, 9, 214, 16, 0x0080
+    LISTBOX 402, 10, 33, 254, 110, 0x50A10101
+    DEFPUSHBUTTON "Add", 1, 151, 152, 54, 16
+    PUSHBUTTON "Cancel", 2, 211, 152, 54, 16
+END
+
+110 DIALOGEX 0, 0, 302, 109
+STYLE 0x80C800C0
+CAPTION "Widget property"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "", 402, 10, 10, 282, 22
+    EDITTEXT 401, 10, 38, 282, 18, 0x0080
+    DEFPUSHBUTTON "Save", 1, 177, 82, 54, 16
+    PUSHBUTTON "Cancel", 2, 238, 82, 54, 16
+END
+
+111 DIALOGEX 0, 0, 292, 191
+STYLE 0x80C800C0
+CAPTION "Loaded widgets"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "", 404, 10, 9, 270, 23
+    CONTROL "", 403, "SysListView32", 0x5081400D, 10, 34, 272, 127
+    PUSHBUTTON "Edit selected", 405, 151, 168, 63, 16
+    DEFPUSHBUTTON "Close", 1, 225, 168, 57, 16
+END
+
+112 DIALOGEX 0, 0, 335, 89
+STYLE 0x80C800C0
+CAPTION "Import Rainmeter skin"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Choose or paste the full path to a local Rainmeter .ini.", -1, 10, 10, 313, 14
+    EDITTEXT 406, 10, 29, 242, 17, 0x0080
+    PUSHBUTTON "Browse", 407, 259, 29, 64, 17
+    DEFPUSHBUTTON "Import", 1, 196, 62, 60, 16
+    PUSHBUTTON "Cancel", 2, 263, 62, 60, 16
+END
